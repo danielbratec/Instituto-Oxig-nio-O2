@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instituto Oxigênio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap');
+        
+        .logo-font { font-family: 'Space Grotesk', sans-serif; }
+        
+        .hero-bg {
+            background: linear-gradient(135deg, #003b4d 0%, #00a3cc 100%);
+        }
+        
+        .nav-link {
+            position: relative;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: #00d4ff;
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after { width: 100%; }
+    </style>
+</head>
+<body>
+
+    <!-- BARRA DE NAVEGAÇÃO NO TOPO -->
+    <nav class="bg-white shadow-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between">
+            <!-- Logo -->
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-gradient-to-br from-[#00d4ff] to-[#003b4d] rounded-2xl flex items-center justify-center text-white text-3xl"><img src="instituto-oxigenio.jpg" alt="5"></div>
+                <div>
+                    <span id="logo-text" class="logo-font text-3xl font-semibold tracking-tighter text-[#003b4d]">Oxigênio</span>
+                    <span class="text-xs font-medium text-[#00d4ff] block -mt-1" id="logo-instituto">INSTITUTO</span>
+                </div>
+            </div>
+
+            <!-- Menu -->
+            <div class="hidden md:flex items-center gap-8 text-[#003b4d] font-medium">
+                <a href="#" onclick="abrirModalHistoria()" id="menu-historia" class="nav-link">Nossa História</a>
+                <a href="#" id="menu-pesquisas" class="nav-link">Pesquisas</a>
+                <a href="#" id="menu-loja" class="nav-link">Loja</a>
+                <a href="#" id="menu-apoie" class="nav-link">Apoie</a>
+                <a href="#" id="menu-noticias" class="nav-link">Notícias</a>
+                <a href="#" id="menu-contato" class="nav-link">Contato</a>
+            </div>
+
+            <!-- Idiomas no header -->
+            <div class="flex items-center gap-6">
+                <div class="flex gap-4 text-sm font-medium">
+                    <span onclick="mudarIdioma('pt')" id="lang-pt" class="cursor-pointer hover:text-[#00d4ff] font-semibold">PT</span>
+                    <span onclick="mudarIdioma('en')" id="lang-en" class="cursor-pointer hover:text-[#00d4ff]">EN</span>
+                    <span onclick="mudarIdioma('es')" id="lang-es" class="cursor-pointer hover:text-[#00d4ff]">ES</span>
+                </div>
+                
+                <button onclick="abrirModalHistoria()" id="btn-historia-header"
+                        class="bg-[#00d4ff] hover:bg-[#00b8e0] text-white px-6 py-2.5 rounded-3xl font-medium flex items-center gap-2">
+                    Nossa História
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero-bg min-h-screen flex items-center relative">
+        <div class="max-w-5xl mx-auto px-6 text-center">
+            <h1 id="hero-title" class="text-6xl md:text-7xl font-semibold text-white leading-none mb-6">
+                Respire o futuro.<br>Transforme o presente.
+            </h1>
+            <p id="hero-subtitle" class="text-xl text-white/90 max-w-2xl mx-auto mb-12">
+                Instituto Oxigênio: pesquisa científica, educação ambiental e impacto social.
+            </p>
+            
+            <button onclick="abrirModalHistoria()" id="btn-historia-hero"
+                    class="group inline-flex items-center gap-4 bg-white text-[#003b4d] hover:bg-[#00d4ff] hover:text-white px-10 py-5 rounded-3xl text-2xl font-medium">
+                <span class="text-3xl">📖</span>
+                <span>Nossa história</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- MODAL NOSSA HISTÓRIA -->
+    <div id="modalHistoria" class="hidden fixed inset-0 bg-black/70 backdrop-blur-sm z-[9999] flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-4xl w-full max-h-[90vh] overflow-hidden">
+            <div class="px-8 pt-6 pb-4 border-b flex justify-between items-center">
+                <h3 id="modal-title" class="text-3xl font-semibold text-[#003b4d]">Nossa história</h3>
+                <button onclick="fecharModalHistoria()" class="text-3xl text-gray-400 hover:text-red-500">✕</button>
+            </div>
+            
+            <!-- Tabs -->
+            <div class="flex border-b px-8">
+                <button onclick="trocarTab(0)" id="tab0" class="tab-button flex-1 py-5 font-medium border-b-2 data-[active=true]:border-[#00d4ff] data-[active=true]:text-[#00d4ff]">A História</button>
+                <button onclick="trocarTab(1)" id="tab1" class="tab-button flex-1 py-5 font-medium border-b-2 data-[active=true]:border-[#00d4ff] data-[active=true]:text-[#00d4ff]">Números</button>
+                <button onclick="trocarTab(2)" id="tab2" class="tab-button flex-1 py-5 font-medium border-b-2 data-[active=true]:border-[#00d4ff] data-[active=true]:text-[#00d4ff]">Notícias</button>
+            </div>
+            
+            <div class="p-8 overflow-y-auto max-h-[55vh]">
+                <div id="content0" class="tab-content">
+                    <p class="text-lg text-gray-700" id="historia-texto">
+                        O Instituto Oxigênio foi criado em 2026 com a missão de proteger o oxigênio e regenerar as algas marinhas, os reprodutores de oxigênio.
+                    </p>
+                </div>
+                <div id="content1" class="tab-content hidden">0 Pesquisas.</div>
+                <div id="content2" class="tab-content hidden">Desenvolvedor, fotógrafo, biólogo e cientista cria Instituto de ajuda ambiental chamado Instituto Oxigênio</div>
+            </div>
+            
+            <div class="px-8 py-6 border-t flex justify-end">
+                <button onclick="fecharModalHistoria()" class="px-8 py-3 bg-gray-100 hover:bg-gray-200 rounded-3xl">Fechar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="bg-[#003b4d] text-white py-12">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-8">
+                <!-- Idiomas no footer -->
+                <div class="flex gap-6">
+                    <span onclick="mudarIdioma('pt')" id="footer-lang-pt" class="cursor-pointer hover:text-[#00d4ff]">🇧🇷 Português</span>
+                    <span onclick="mudarIdioma('en')" id="footer-lang-en" class="cursor-pointer hover:text-[#00d4ff]">🇬🇧 English</span>
+                    <span onclick="mudarIdioma('es')" id="footer-lang-es" class="cursor-pointer hover:text-[#00d4ff]">🇪🇸 Español</span>
+                </div>
+                
+                <!-- Logo central -->
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 bg-white rounded-3xl flex items-center justify-center text-4xl"><img src="instituto-oxigenio.jpg" alt="5"></div>
+                    <span id="footer-logo" class="logo-font text-4xl tracking-tighter">Oxigênio</span>
+                </div>
+                
+                <!-- Links do footer -->
+                <div class="flex flex-wrap justify-center gap-x-8 gap-y-3 text-sm font-medium">
+                    <a href="#" id="footer-loja" class="hover:text-[#00d4ff]">LOJA</a>
+                    <a href="#" id="footer-apoie" class="hover:text-[#00d4ff]">APOIE</a>
+                    <a href="#" id="footer-noticias" class="hover:text-[#00d4ff]">NOTÍCIAS</a>
+                    <a href="#" id="footer-contato" class="hover:text-[#00d4ff]">CONTATO</a>
+                </div>
+            </div>
+            
+            <div class="text-center text-xs text-white/60 mt-10">
+                © 2026 Instituto Oxigênio • Todos os direitos reservados
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ==================== TRADUÇÕES COMPLETAS ====================
+        const translations = {
+            pt: {
+                "logo-text": "Oxigênio",
+                "logo-instituto": "INSTITUTO",
+                "hero-title": "Respire o futuro.<br>Transforme o presente.",
+                "hero-subtitle": "Instituto Oxigênio: pesquisa científica, educação ambiental e impacto social.",
+                "btn-historia-header": "Nossa História",
+                "btn-historia-hero": "Nossa história",
+                "menu-historia": "Nossa História",
+                "menu-pesquisas": "Pesquisas",
+                "menu-loja": "Loja",
+                "menu-apoie": "Apoie",
+                "menu-noticias": "Notícias",
+                "menu-contato": "Contato",
+                "modal-title": "Nossa história",
+                "historia-texto": "O Instituto Oxigênio foi criado em 2022 com a missão de proteger e regenerar os sistemas que geram vida no planeta.",
+                "footer-loja": "LOJA",
+                "footer-apoie": "APOIE",
+                "footer-noticias": "NOTÍCIAS",
+                "footer-contato": "CONTATO",
+                "footer-logo": "Oxigênio"
+            },
+            en: {
+                "logo-text": "Oxygen",
+                "logo-instituto": "INSTITUTE",
+                "hero-title": "Breathe the future.<br>Transform the present.",
+                "hero-subtitle": "Oxygen Institute: scientific research, environmental education and social impact.",
+                "btn-historia-header": "Our Story",
+                "btn-historia-hero": "Our story",
+                "menu-historia": "Our Story",
+                "menu-pesquisas": "Research",
+                "menu-loja": "Shop",
+                "menu-apoie": "Support",
+                "menu-noticias": "News",
+                "menu-contato": "Contact",
+                "modal-title": "Our story",
+                "historia-texto": "The Oxygen Institute was founded in 2022 with the mission of protecting and regenerating the systems that generate life on the planet.",
+                "footer-loja": "SHOP",
+                "footer-apoie": "SUPPORT",
+                "footer-noticias": "NEWS",
+                "footer-contato": "CONTACT",
+                "footer-logo": "Oxygen"
+            },
+            es: {
+                "logo-text": "Oxígeno",
+                "logo-instituto": "INSTITUTO",
+                "hero-title": "Respira el futuro.<br>Transforma el presente.",
+                "hero-subtitle": "Instituto Oxígeno: investigación científica, educación ambiental e impacto social.",
+                "btn-historia-header": "Nuestra Historia",
+                "btn-historia-hero": "Nuestra historia",
+                "menu-historia": "Nuestra Historia",
+                "menu-pesquisas": "Investigaciones",
+                "menu-loja": "Tienda",
+                "menu-apoie": "Apoya",
+                "menu-noticias": "Noticias",
+                "menu-contato": "Contacto",
+                "modal-title": "Nuestra historia",
+                "historia-texto": "El Instituto Oxígeno fue creado en 2022 con la misión de proteger y regenerar los sistemas que generan vida en el planeta.",
+                "footer-loja": "TIENDA",
+                "footer-apoie": "APOYA",
+                "footer-noticias": "NOTICIAS",
+                "footer-contato": "CONTACTO",
+                "footer-logo": "Oxígeno"
+            }
+        };
+
+        let currentLang = 'pt';
+
+        function mudarIdioma(lang) {
+            currentLang = lang;
+            document.documentElement.lang = lang;
+
+            // Atualiza todos os elementos com ID
+            Object.keys(translations[lang]).forEach(key => {
+                const element = document.getElementById(key);
+                if (element) {
+                    element.innerHTML = translations[lang][key];
+                }
+            });
+
+            // Destaca o idioma selecionado
+            document.querySelectorAll('[id^="lang-"], [id^="footer-lang-"]').forEach(el => {
+                el.style.opacity = el.id.includes(lang) ? '1' : '0.6';
+                el.style.fontWeight = el.id.includes(lang) ? '700' : '400';
+            });
+
+            // Feedback visual
+            const msg = lang === 'pt' ? '✅ Idioma alterado para Português' : 
+                       lang === 'en' ? '✅ Language changed to English' : 
+                       '✅ Idioma cambiado a Español';
+            
+            const toast = document.createElement('div');
+            toast.style.cssText = 'position:fixed; bottom:30px; left:50%; transform:translateX(-50%); background:#00d4ff; color:#003b4d; padding:14px 24px; border-radius:9999px; font-weight:600; box-shadow:0 10px 20px rgba(0,212,255,0.4); z-index:99999;';
+            toast.textContent = msg;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 2000);
+        }
+
+        // Funções do modal (mesmas de antes)
+        function abrirModalHistoria() {
+            document.getElementById('modalHistoria').classList.remove('hidden');
+            document.getElementById('modalHistoria').classList.add('flex');
+            trocarTab(0);
+        }
+
+        function fecharModalHistoria() {
+            const modal = document.getElementById('modalHistoria');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function trocarTab(n) {
+            document.querySelectorAll('.tab-button').forEach((btn, i) => {
+                btn.dataset.active = (i === n) ? 'true' : 'false';
+            });
+            document.querySelectorAll('.tab-content').forEach((c, i) => {
+                c.classList.toggle('hidden', i !== n);
+            });
+        }
+
+        // Inicialização
+        window.onload = () => {
+            mudarIdioma('pt'); // Começa em português
+            console.log('✅ Sistema de idiomas funcionando corretamente!');
+        };
+    </script>
+</body>
+</html>
